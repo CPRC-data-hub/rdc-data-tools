@@ -2,3 +2,22 @@ desktop.ini
 Thumbs.db
 .DS_Store
 ~$*
+# Credentials and secrets
+.env
+*.env
+secrets*
+*token*
+*.key
+
+# R / Python / Jupyter working files
+.Rhistory
+.RData
+.Rproj.user/
+.ipynb_checkpoints/
+__pycache__/
+
+# GIS working files (raw data shouldn't live in a public site repo)
+*.gdb/
+*.lock
+*.aprx
+*.ppkx
