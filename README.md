@@ -64,6 +64,7 @@ To **update** a tool, replace its `index.html`, change the `updated` date in `to
 
 - **Everything here is public:** the website and every file in this repository. Don't add internal, draft or sensitive data.
 - **File limits:** each file must be under 100 MB, and the whole site under 1 GB.
+- **Security is required:** every tool must pass the security checklist below. No passwords, API keys or tokens, and no connections to internal systems.
 - **Accessibility is required:** every page must meet **WCAG 2.1 Level AA**, following NC's [Web Content Accessibility guidance](https://it.nc.gov/digital-accessibility/web-content-accessibility). See the checklist below.
 - **Brand:** use the CPRC 2026 colors (Twilight Purple `#49497F`, Turquoise Sea `#64DAE6`, Orange Creamsicle `#F4AF40`, Lime Lizard `#9FD75C`, Vibrant Coral `#FC7559`, Bright Peony `#F876FF`) and include data@centralpinesnc.gov as the contact.
 
@@ -86,6 +87,22 @@ When in doubt, ask for a review before publishing.
 
 ---
 
+## Security checklist (before publishing any tool)
+
+GitHub automatically scans this repository for credentials (secret scanning and push protection) and for code problems (CodeQL). Those scans catch a lot, but not everything, so each new tool must also pass these checks.
+
+1. **No credentials:** no passwords, API keys, access tokens or sign-in details anywhere in the files, including in comments and embedded scripts. If a tool genuinely needs a browser-side key (for example, for basemap tiles), check with an owner first. The key must be restricted so it only works on data.centralpinesnc.gov.
+2. **No internal connections:** the tool must not connect to internal systems, including CPRC or TWTPO servers, GIS servers, network drives, SharePoint, or anything that requires a login. Public sources only (for example, public ArcGIS Online layers or files in this repository).
+3. **Public, final data only:** every dataset is already public or approved for release, and contains no personal information.
+4. **Pinned libraries:** outside code libraries (charting, mapping, export) use an exact version number, never "latest". Preferably, save a copy in `assets/vendor/`. If a library loads from a CDN such as cdnjs, add an `integrity` hash so the browser refuses a changed file.
+5. **Know every outside connection:** list what the tool loads from other websites (libraries, fonts, map tiles) in a comment at the top of its `index.html`, and be able to explain why each is needed.
+6. **Code and data kept separate:** for tools with a lot of data, keep the data in separate files (JSON, CSV, GeoJSON) in the tool's folder, so the code stays short enough for a person to read and review.
+7. **Check the Security tab after publishing:** in the repository's **Security** tab, look for new code scanning or secret scanning alerts. Fix them, or ask an owner if you're not sure what they mean.
+
+**If GitHub blocks your push** because it found something that looks like a credential, don't bypass the block. Remove the credential from the file, commit again, and tell an owner. If it was a real key or password, it needs to be changed.
+
+---
+
 ## For organization owners
 
 Owners can change any setting, so please be careful with these:
@@ -93,4 +110,5 @@ Owners can change any setting, so please be careful with these:
 - **Leave these alone:** the repository's **Settings → Pages** (source `main` / root, custom domain `data.centralpinesnc.gov`, Enforce HTTPS on), the `CNAME` file, and the repository's visibility. Making the repo private takes the site offline on the free plan.
 - **Domain:** `data.centralpinesnc.gov` is verified under the organization's **Settings → Pages**. DNS for centralpinesnc.gov is managed in Cloudflare by the website vendor, with CPRC Communications as the contact. The records are a CNAME `data` → `cprc-data-hub.github.io` (DNS only, not proxied) and a GitHub verification TXT record. Don't remove either.
 - **People:** keep at least two owners at all times. Add or remove people under the organization's **People** tab, and remove staff when they leave CPRC.
+- **Security settings:** leave on secret scanning, push protection and CodeQL code scanning, under the repository's **Settings → Advanced Security**. They're free for public repositories. Town of Morrisville IT (CPRC's IT provider) has the **security manager** role, which lets them see all code and security alerts without being able to change the site.
 - **Plan:** the organization is on GitHub's Free plan, and everything the site needs is included.
