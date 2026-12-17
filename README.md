@@ -108,7 +108,7 @@ GitHub automatically scans this repository for credentials (secret scanning and 
 Owners can change any setting, so please be careful with these:
 
 - **Leave these alone:** the repository's **Settings → Pages** (source `main` / root, custom domain `data.centralpinesnc.gov`, Enforce HTTPS on), the `CNAME` file, and the repository's visibility. Making the repo private takes the site offline on the free plan.
-- **Domain:** `data.centralpinesnc.gov` is verified under the organization's **Settings → Pages**. DNS for centralpinesnc.gov is managed in Cloudflare by the website vendor, with CPRC Communications as the contact. The records are a CNAME `data` → `cprc-data-hub.github.io` (DNS only, not proxied) and a GitHub verification TXT record. Don't remove either.
+- **Domain:** `data.centralpinesnc.gov` is verified under the organization's **Settings → Pages**. DNS for centralpinesnc.gov is managed in CPRC's Cloudflare account by the Alana Keegan.The records are a CNAME `data` → `cprc-data-hub.github.io` (DNS only, not proxied) and a GitHub verification TXT record. Don't remove either.
 - **People:** keep at least two owners at all times. Add or remove people under the organization's **People** tab, and remove staff when they leave CPRC.
 - **Security settings:** leave on secret scanning, push protection and CodeQL code scanning, under the repository's **Settings → Advanced Security**. They're free for public repositories. Town of Morrisville IT (CPRC's IT provider) has the **security manager** role, which lets them see all code and security alerts without being able to change the site.
 - **Plan:** the organization is on GitHub's Free plan, and everything the site needs is included.
